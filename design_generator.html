@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block title %}Design Generator — SmartFabric AI{% endblock %}
+{% block topbar_title %}👗 Design Generator{% endblock %}
+
+{% block content %}
+
+<div class="card" style="margin-bottom:24px;">
+  <h1 style="font-size:26px;font-weight:800;margin-bottom:8px;">👗 Design Generator</h1>
+  <p style="color:var(--text-secondary);font-size:15px;">
+    Create a customized garment concept using your analyzed fabric.
+  </p>
+</div>
+
+{% if not analysis %}
+<div class="alert alert-warning">
+  ⚠️ Please complete <strong>Fabric Analysis</strong> first before generating a design.
+</div>
+<a href="{{ url_for('fabric_analysis') }}" class="btn btn-outline">← Go to Fabric Analysis</a>
+{% else %}
+
+<div id="alert-area"></div>
+
+<form id="design-form">
+
+  <div class="form-section">
+    <div class="form-section-title">🎨 Design Preferences</div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="silhouette">Silhouette</label>
+        <select id="silhouette" name="silhouette" required>
+          <option value="A-line">A-line</option>
+          <option value="Fit-and-flare">Fit-and-flare</option>
+          <option value="Straight">Straight</option>
+          <option value="Anarkali">Anarkali</option>
+          <option value="Maxi">Maxi</option>
+          <option value="Wrap">Wrap</option>
+          <option value="Peplum">Peplum</option>
+          <option value="Shirt Dress">Shirt Dress</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="neckline">Neckline</label>
+        <select id="neckline" name="neckline" required>
+          <option value="Round">Round</option>
+          <option value="V-neck">V-neck</option>
+          <option value="Boat">Boat</option>
+          <option value="Square">Square</option>
+          <option value="Collar">Collar</option>
+          <option value="Sweetheart">Sweetheart</option>
+          <option value="High neck">High neck</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row" style="margin-top:16px;">
+      <div class="form-group">
+        <label for="sleeves">Sleeves</label>
+        <select id="sleeves" name="sleeves" required>
+          <option value="Sleeveless">Sleeveless</option>
+          <option value="Short">Short</option>
+          <option value="Elbow">Elbow</option>
+          <option value="Three-quarter">Three-quarter</option>
+          <option value="Full">Full</option>
+          <option value="Puff">Puff</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="style">Fashion Style</label>
+        <select id="style" name="style" required>
+          <option value="Minimal">Minimal</option>
+          <option value="Traditional">Traditional</option>
+          <option value="Indo-western">Indo-western</option>
+          <option value="Modern">Modern</option>
+          <option value="Elegant">Elegant</option>
+          <option value="Boho">Boho</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row" style="margin-top:16px;">
+      <div class="form-group full">
+        <label for="extra">Additional Design Instructions (optional)</label>
+        <textarea id="extra" name="extra"
+          placeholder="Example: Add contrast piping and maintain the original print direction."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <button type="submit" id="generate-btn" class="btn btn-primary btn-full">
+    ✨ Generate Dress Concept
+  </button>
+
+</form>
+
+<!-- Spinner -->
+<div class="spinner-wrap" id="spinner">
+  <div class="spinner"></div>
+  <div class="spinner-text">🤖 Creating design specification and visual concept…<br><small style="color:var(--text-muted);font-weight:400;margin-top:8px;display:block;">(This may take 10-20 seconds)</small></div>
+</div>
+
+<!-- Results Area -->
+<div id="results-area" style="{% if not design_spec %}display:none;{% endif %} margin-top:32px;">
+
+  <hr class="divider" />
+  
+  <h2 class="section-title">📋 Design Specification</h2>
+  <div class="alert alert-info" id="design-summary">
+    {% if design_spec %}{{ design_spec.get('design_summary', '') }}{% endif %}
+  </div>
+
+  <div id="spec-panels">
+    {% if design_spec %}
+      {% for key, label in [('garment_details', 'Garment Details'), ('fabric_usage', 'Fabric Usage'), ('construction_details', 'Construction Details'), ('styling', 'Styling')] %}
+        {% if design_spec.get(key) %}
+          <div class="result-panel">
+            <div class="result-panel-label">{{ label }}</div>
+            <div class="result-panel-value">{{ design_spec.get(key) | replace('\n', '<br>') | safe }}</div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  <div id="image-container" style="{% if not image_url %}display:none;{% endif %}">
+    <hr class="divider" />
+    <h2 class="section-title">🖼️ Generated Dress Concept</h2>
+    <img id="generated-image" class="design-image" src="{{ image_url if image_url else '' }}" alt="AI Generated Design" />
+    <div id="image-caption" class="image-caption">{{ image_desc if image_desc else '' }}</div>
+  </div>
+  
+  <div style="display:flex; gap:16px; margin-top:24px;">
+    <a href="{{ url_for('recommendations') }}" class="btn btn-outline" style="flex:1; justify-content:center;">
+      💡 Get Recommendations
+    </a>
+    <a href="{{ url_for('history') }}" class="btn btn-primary" style="flex:1; justify-content:center;">
+      🗂️ View History
+    </a>
+  </div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/design_generator.js') }}"></script>
+{% endblock %}

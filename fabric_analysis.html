@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block title %}Fabric Analysis — SmartFabric AI{% endblock %}
+{% block topbar_title %}🔍 Fabric Analysis{% endblock %}
+
+{% block content %}
+
+<div class="card" style="margin-bottom:24px;">
+  <h1 style="font-size:26px;font-weight:800;margin-bottom:8px;">🔍 Fabric Analysis</h1>
+  <p style="color:var(--text-secondary);font-size:15px;">
+    Upload your fabric image and provide its measurements.
+    SmartFabric AI will analyze the fabric and determine suitable garment possibilities.
+  </p>
+</div>
+
+<!-- Alert area -->
+<div id="alert-area"></div>
+
+<form id="analysis-form" enctype="multipart/form-data">
+
+  <!-- Upload -->
+  <div class="form-section">
+    <div class="form-section-title">📸 Upload Fabric Image</div>
+
+    <div class="upload-zone" id="upload-zone">
+      <input type="file" name="fabric_image" id="fabric-file"
+             accept=".jpg,.jpeg,.png,.webp" required />
+      <div class="upload-icon">📂</div>
+      <div class="upload-title">Drag &amp; drop or click to upload</div>
+      <div class="upload-hint">JPG, JPEG, PNG or WEBP · Max {{ MAX_UPLOAD_MB }} MB</div>
+    </div>
+
+    <div id="image-preview">
+      <img id="preview-img" src="" alt="Fabric preview" />
+      <p style="font-size:12px;color:var(--text-muted);margin-top:6px;" id="file-info"></p>
+    </div>
+  </div>
+
+  <!-- Fabric Details -->
+  <div class="form-section">
+    <div class="form-section-title">📏 Fabric Details</div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="length">Fabric Length (meters)</label>
+        <input type="number" id="length" name="length"
+               min="0.1" max="100" step="0.1" value="2.0" required />
+      </div>
+      <div class="form-group">
+        <label for="width">Fabric Width (meters)</label>
+        <input type="number" id="width" name="width"
+               min="0.1" max="5" step="0.1" value="1.1" required />
+      </div>
+    </div>
+
+    <div class="form-row" style="margin-top:16px;">
+      <div class="form-group">
+        <label for="occasion">Occasion</label>
+        <select id="occasion" name="occasion" required>
+          <option value="Casual">Casual</option>
+          <option value="College">College</option>
+          <option value="Office">Office</option>
+          <option value="Party">Party</option>
+          <option value="Wedding">Wedding</option>
+          <option value="Festive">Festive</option>
+          <option value="Formal">Formal</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="garment_type">Preferred Garment</label>
+        <select id="garment_type" name="garment_type" required>
+          <option value="Dress">Dress</option>
+          <option value="Kurti">Kurti</option>
+          <option value="Top">Top</option>
+          <option value="Skirt">Skirt</option>
+          <option value="Anarkali">Anarkali</option>
+          <option value="Saree Blouse">Saree Blouse</option>
+          <option value="Co-ord Set">Co-ord Set</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row" style="margin-top:16px;">
+      <div class="form-group full">
+        <label for="preferences">Additional Preferences (optional)</label>
+        <textarea id="preferences" name="preferences"
+          placeholder="Example: full sleeves, modest neckline, minimal fabric waste..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit -->
+  <button type="submit" id="analyze-btn" class="btn btn-primary btn-full">
+    🔍 Analyze Fabric with AI
+  </button>
+
+</form>
+
+<!-- Spinner -->
+<div class="spinner-wrap" id="spinner">
+  <div class="spinner"></div>
+  <div class="spinner-text">🤖 AI is analyzing your fabric…</div>
+</div>
+
+<!-- Results (hidden until analysis done) -->
+<div id="results-area" style="display:none;">
+  <hr class="divider" />
+  <h2 class="section-title">🤖 AI Fabric Analysis</h2>
+
+  <div class="alert alert-info" id="overview-block"></div>
+
+  <div class="metrics-row">
+    <div class="metric-card">
+      <div class="metric-label">Usable Area</div>
+      <div class="metric-value" id="metric-area">—</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Confidence</div>
+      <div class="metric-value" id="metric-confidence">—</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Waste Risk</div>
+      <div class="metric-value" id="metric-waste">—</div>
+    </div>
+  </div>
+
+  <div id="detail-panels"></div>
+
+  <a href="{{ url_for('design_generator') }}" class="btn btn-primary btn-full" style="margin-top:20px;">
+    👗 Proceed to Design Generator →
+  </a>
+</div>
+
+{% if result %}
+<script>
+  /* Restore session results on page load */
+  window.addEventListener('DOMContentLoaded', () => {
+    renderResults({{ result | tojson }});
+  });
+</script>
+{% endif %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/fabric_analysis.js') }}"></script>
+{% endblock %}

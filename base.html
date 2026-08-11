@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}SmartFabric AI{% endblock %}</title>
+  <meta name="description" content="{% block meta_desc %}Transform your fabric into intelligent fashion designs using AI{% endblock %}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+<div class="layout">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar">
+
+    <div class="sidebar-brand">
+      <span class="sidebar-brand-icon">🧵</span>
+      <div>
+        <div class="sidebar-brand-text">SmartFabric AI</div>
+        <div class="sidebar-brand-sub">AI Fashion Studio</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-label">Navigation</div>
+
+      <a href="{{ url_for('home') }}"
+         class="nav-link {% if request.endpoint == 'home' %}active{% endif %}">
+        <span class="nav-icon">🏠</span> Home
+      </a>
+
+      <a href="{{ url_for('fabric_analysis') }}"
+         class="nav-link {% if request.endpoint == 'fabric_analysis' %}active{% endif %}">
+        <span class="nav-icon">🔍</span> Fabric Analysis
+      </a>
+
+      <a href="{{ url_for('design_generator') }}"
+         class="nav-link {% if request.endpoint == 'design_generator' %}active{% endif %}">
+        <span class="nav-icon">👗</span> Design Generator
+      </a>
+
+      <a href="{{ url_for('recommendations') }}"
+         class="nav-link {% if request.endpoint == 'recommendations' %}active{% endif %}">
+        <span class="nav-icon">💡</span> Recommendations
+      </a>
+
+      <a href="{{ url_for('history') }}"
+         class="nav-link {% if request.endpoint == 'history' %}active{% endif %}">
+        <span class="nav-icon">🗂️</span> History
+      </a>
+    </nav>
+
+    <div class="workflow">
+      <div class="workflow-title">🚀 Workflow</div>
+      <div class="workflow-step"><span class="workflow-step-num">01</span> Upload Fabric</div>
+      <div class="workflow-step"><span class="workflow-step-num">02</span> Analyze Fabric</div>
+      <div class="workflow-step"><span class="workflow-step-num">03</span> Generate Design</div>
+      <div class="workflow-step"><span class="workflow-step-num">04</span> Get Recommendations</div>
+      <div class="workflow-step"><span class="workflow-step-num">05</span> View History</div>
+    </div>
+
+    <div class="sidebar-footer" style="margin-top:20px;">
+      SmartFabric AI &copy; 2024
+    </div>
+
+  </aside>
+  <!-- ==================== /SIDEBAR ==================== -->
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="main">
+
+    <div class="topbar">
+      <span class="topbar-title">{% block topbar_title %}SmartFabric AI{% endblock %}</span>
+      <span class="topbar-badge">✨ AI Powered</span>
+    </div>
+
+    <div class="content">
+      {% block content %}{% endblock %}
+    </div>
+
+  </main>
+  <!-- ==================== /MAIN ==================== -->
+
+</div>
+
+{% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: smartfabric-ai
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn flask_app:app
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: MISTRAL_API_KEY
+        sync: false
+      - key: LLM_PROVIDER
+        value: groq
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_PATH
+        value: database/smartfabric.db
+      - key: GENERATED_DIR
+        value: generated/designs
+      - key: MAX_UPLOAD_MB
+        value: "10"

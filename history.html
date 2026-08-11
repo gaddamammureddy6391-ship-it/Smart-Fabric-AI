@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}History — SmartFabric AI{% endblock %}
+{% block topbar_title %}🗂️ History{% endblock %}
+
+{% block content %}
+
+<div class="card" style="margin-bottom:24px;">
+  <h1 style="font-size:26px;font-weight:800;margin-bottom:8px;">🗂️ Design History</h1>
+  <p style="color:var(--text-secondary);font-size:15px;">
+    View your previously generated SmartFabric AI designs.
+  </p>
+</div>
+
+{% if designs %}
+<div class="alert alert-success">
+  ✅ {{ designs|length }} saved design(s) found.
+</div>
+
+<div class="history-list">
+  {% for design in designs %}
+  <div class="history-card">
+    <div class="history-header" onclick="toggleHistory(this)">
+      <div class="history-id">🧵 Design #{{ design.id }}</div>
+      <div class="history-date">{{ design.created_at }}</div>
+    </div>
+    <div class="history-body">
+      
+      <div class="history-body-grid">
+        <div>
+          <h3 style="font-size:14px; margin-bottom:8px; color:var(--text-muted); text-transform:uppercase;">Fabric Analysis</h3>
+          <p style="font-size:14px; color:var(--text-secondary);">{{ design.fabric_text }}</p>
+        </div>
+        <div>
+          <h3 style="font-size:14px; margin-bottom:8px; color:var(--text-muted); text-transform:uppercase;">Design Specification</h3>
+          <p style="font-size:14px; color:var(--text-secondary);">{{ design.spec_text }}</p>
+        </div>
+      </div>
+
+      {% if design.image_url %}
+        <hr class="divider" style="margin: 16px 0;" />
+        <img src="{{ design.image_url }}" alt="Design #{{ design.id }}" class="design-image" style="margin-top:0;" />
+      {% else %}
+        <hr class="divider" style="margin: 16px 0;" />
+        <div class="alert alert-warning" style="margin-bottom:0;">Generated image is no longer available.</div>
+      {% endif %}
+
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<script>
+  function toggleHistory(el) {
+    const body = el.nextElementSibling;
+    body.classList.toggle('open');
+  }
+</script>
+
+{% else %}
+
+<div class="empty-state">
+  <div class="empty-icon">🗂️</div>
+  <div class="empty-title">No designs generated yet</div>
+  <div class="empty-desc">Your generated designs will automatically be saved here.</div>
+  <a href="{{ url_for('fabric_analysis') }}" class="btn btn-primary">Start a New Design</a>
+</div>
+
+{% endif %}
+
+{% endblock %}

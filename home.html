@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}SmartFabric AI — Home{% endblock %}
+{% block topbar_title %}🏠 Home{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-tag">🧵 AI-Powered Fashion Studio</div>
+  <h1 class="hero-title">SmartFabric AI</h1>
+  <p class="hero-subtitle">
+    Transform your available fabric into intelligent fashion designs
+    using Generative AI. Analyze fabric, optimize material usage,
+    and generate stunning garment concepts in seconds.
+  </p>
+</div>
+
+<!-- Features -->
+<h2 class="section-title">✨ Features</h2>
+<div class="feature-grid">
+
+  <div class="card">
+    <div class="card-icon">🔍</div>
+    <div class="card-title">Fabric Analysis</div>
+    <div class="card-desc">
+      Upload your fabric image and let AI identify its color,
+      pattern, texture, and visual characteristics in seconds.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-icon">👗</div>
+    <div class="card-title">AI Design Generator</div>
+    <div class="card-desc">
+      Generate practical and creative garment concepts based on
+      your available fabric dimensions and style preferences.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-icon">💡</div>
+    <div class="card-title">Smart Recommendations</div>
+    <div class="card-desc">
+      Get garment suggestions based on fabric type, occasion,
+      dimensions, and personalized user preferences.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-icon">♻️</div>
+    <div class="card-title">Fabric Optimization</div>
+    <div class="card-desc">
+      Estimate fabric utilization rates and reduce unnecessary
+      material waste with intelligent planning.
+    </div>
+  </div>
+
+</div>
+
+<!-- How it Works -->
+<h2 class="section-title">🚀 How SmartFabric AI Works</h2>
+
+<div class="step">
+  <div class="step-num">01</div>
+  <div>
+    <div class="step-title">Upload Fabric</div>
+    <div class="step-desc">Upload a clear image of your available fabric from the Fabric Analysis page.</div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">02</div>
+  <div>
+    <div class="step-title">Enter Details</div>
+    <div class="step-desc">Enter fabric length, width, occasion and garment preference.</div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">03</div>
+  <div>
+    <div class="step-title">AI Analysis</div>
+    <div class="step-desc">AI analyzes color, pattern, texture, and fabric suitability for different garments.</div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">04</div>
+  <div>
+    <div class="step-title">Generate Design</div>
+    <div class="step-desc">Create a complete customized garment design specification with visual concept.</div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">05</div>
+  <div>
+    <div class="step-title">Get Recommendations</div>
+    <div class="step-desc">Receive alternative garment suggestions ranked by fabric utilization efficiency.</div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">06</div>
+  <div>
+    <div class="step-title">Save &amp; Review</div>
+    <div class="step-desc">Generated designs are automatically saved and accessible from your History page.</div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="card" style="text-align:center; margin-top:32px; padding:40px;">
+  <div style="font-size:48px; margin-bottom:14px;">🧵</div>
+  <div style="font-size:22px; font-weight:800; margin-bottom:10px;">Ready to design?</div>
+  <div style="font-size:15px; color:var(--text-secondary); margin-bottom:24px;">
+    Start by uploading your fabric on the Fabric Analysis page.
+  </div>
+  <a href="{{ url_for('fabric_analysis') }}" class="btn btn-primary">
+    🔍 Start Fabric Analysis
+  </a>
+</div>
+
+{% endblock %}
